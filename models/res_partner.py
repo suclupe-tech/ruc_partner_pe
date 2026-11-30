@@ -64,10 +64,17 @@ class ResPartner(models.Model):
             nombre = (
                 data.get("nombre_completo")
                 or data.get("nombreCompleto")
-                or (
-                    f"{data.get('nombres', '')}"
-                    f"{data.get('apellidoPaterno', '')}"
-                    f"{data.get('apellidoMaterno', '')}"
+                # Separar con espacios: antes quedaban pegados
+                # (p. ej. "ADRIANA MILAGROSVALDIVIEZODIOSES").
+                or " ".join(
+                    filter(
+                        None,
+                        [
+                            (data.get("nombres") or "").strip(),
+                            (data.get("apellidoPaterno") or "").strip(),
+                            (data.get("apellidoMaterno") or "").strip(),
+                        ],
+                    )
                 )
             ).strip()
 
